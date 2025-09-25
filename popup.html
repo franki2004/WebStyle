@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>WebStyle</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 260px;
+            padding: 20px;
+            background: #f5f6fa;
+            color: #2f3640;
+        }
+
+        h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #40739e;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #6ab04c, #badc58);
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #buttons button:first-child {
+            margin-bottom: 10px !important;
+        }
+
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        button#clear-page {
+            background: linear-gradient(135deg, #e84118, #ff6b6b);
+        }
+
+        #status {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 400;
+            color: #718093;
+            min-height: 18px;
+        }
+
+        #status.fade {
+            animation: fadeOut 2s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h4>WebStyle</h4>
+    <div id="buttons">
+        <button id="toggle-edit">Toggle Edit Mode</button>
+        <button id="clear-page">Clear Saved Changes for This Page</button>
+    </div>
+
+    <div id="status">Edit mode OFF</div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

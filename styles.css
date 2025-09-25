@@ -1,0 +1,68 @@
+/* Toolbar and selection styles */
+#pc-toolbar {
+    position: fixed;
+    z-index: 2147483647;
+    /* huge to be top */
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 6px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-family: Arial, sans-serif;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+
+.pc-selected-outline {
+    outline: 3px dashed #ff6a00;
+    outline-offset: 4px;
+}
+
+
+.pc-handle {
+    width: 10px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 2px;
+    cursor: move;
+}
+
+
+.pc-mini-btn {
+    border: 1px solid #ddd;
+    padding: 4px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #f7f7f7;
+    border-radius: 4px;
+}
+
+
+.pc-color-input {
+    width: 36px;
+    height: 28px;
+    padding: 0;
+    border: none;
+}
+
+
+/* small info badge */
+#pc-badge {
+    position: fixed;
+    z-index: 2147483646;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.pc-resize-handle {
+    z-index: 9999;
+    border: 1px solid #fff;
+    box-sizing: border-box;
+}

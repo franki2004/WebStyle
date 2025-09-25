@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "WebStyle",
+    "version": "1.0",
+    "description": "Edit any webpage styles in real-time",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "webstyle16.png",
+            "48": "webstyle48.png",
+            "128": "webstyle128.png"
+        }
+    },
+    "icons": {
+        "16": "webstyle16.png",
+        "48": "webstyle48.png",
+        "128": "webstyle128.png"
+    }
+}
