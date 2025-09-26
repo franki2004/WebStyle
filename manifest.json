@@ -4,9 +4,20 @@
     "version": "1.0",
     "description": "Edit any webpage styles in real-time",
     "permissions": [
-        "storage",
-        "activeTab",
-        "scripting"
+        "storage"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ]
+        }
     ],
     "action": {
         "default_popup": "popup.html",

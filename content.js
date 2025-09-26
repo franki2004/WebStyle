@@ -95,6 +95,7 @@
         if (e.target === selectedEl) {
             dragging = true;
             dragStart = { x: e.clientX, y: e.clientY };
+            selectedEl.style.zIndex = '9999';
             const tf = parseTransform(selectedEl.style.transform);
             startTransform = { x: tf.x, y: tf.y };
             e.preventDefault();
@@ -291,7 +292,7 @@
             data = data || {};
             data[path] = data[path] || {};
             data[path].styles = data[path].styles || {};
-            ['width', 'height', 'background', 'color', 'fontFamily', 'transform'].forEach(k => {
+            ['width', 'height', 'background', 'color', 'fontFamily', 'transform', 'fontSize', 'textAlign', 'display', 'justifyContent', 'alignItems'].forEach(k => {
                 if (el.style[k]) data[path].styles[k] = el.style[k];
                 else if (data[path].styles[k]) delete data[path].styles[k];
             });
@@ -475,12 +476,28 @@
         currentHandle = null;
         window.removeEventListener('mousemove', onHandleDrag);
         window.removeEventListener('mouseup', stopHandleDrag);
-        showToolbarFor(selectedEl);
+        addResizeHandles(selectedEl)
     }
 
     function updateHandlesPosition() {
         resizeHandles.forEach(h => positionHandle(selectedEl, h, h.dataset.pos));
     }
+
+    chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+        if (msg.action === "toggle-edit") {
+            window.__PC_TOGGLE = !window.__PC_TOGGLE;
+            window.dispatchEvent(new CustomEvent("pc-toggle", { detail: window.__PC_TOGGLE }));
+            chrome.runtime.sendMessage({ pcStatus: window.__PC_TOGGLE ? "Edit mode ON" : "Edit mode OFF" });
+        }
+
+        if (msg.action === "clear-page") {
+            const key = "pc:" + location.origin + location.pathname;
+            chrome.storage.local.remove(key, () => {
+                window.dispatchEvent(new CustomEvent("pc-clear", { detail: key }));
+                alert("Cleared all saved changes for this page.");
+            });
+        }
+    });
 
     restoreAll();
     const badge = document.createElement('div');
